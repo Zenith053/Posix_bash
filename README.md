@@ -305,10 +305,4 @@ This code provides the logic for managing a command history file. It includes tw
 3.  **Close File**: The file is then closed, and the new command is now part of the persistent history.
 4. Now history is called in main which loads the histroy after we run the terminal.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------
-### In Short 
-what I am doing is i am reading the input char by char and special symbol like tab, backspace ,ctrl+d is initially handled and then i am appending the char to a string s. After each new line the command has to execute so to execut the command , to execute the commands i am calling parse function which takes the input string created as a result of appending chars and then sort out to different if else statement depending on the requirement and parse function is itself being called recursively by various function to further execute the commands after each time I handle a part of a command.
 
-Dry run -
-lets run ls | cat < output.txt 
-first since there is no " ; " so whole command will be stored in string s
-then first I handle pipes in that i make pipe which is discussed earlier and then make a 2D vector of char* which handles token of each part of pipe and then calls parse again, now the parse will look for "ls" which will be handled by ls function and then we will handle the function "cat < output.txt" which parse will send to ioredirect function which will handle the ioredirect and then again run for cat command which will be handled by execvp then the output to output.txt will happen succesfully.
